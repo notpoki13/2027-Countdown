@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#3b090e">
+<meta name="theme-color" content="#160407">
 <title>2027 Countdown</title>
 
 <style>
@@ -14,16 +14,26 @@
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+    min-height: 100%;
+    background: #160407;
+}
+
 body {
     min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
     background:
         radial-gradient(ellipse at 50% 45%, #781c20 0%, #3b090e 55%, #160407 100%);
+    background-color: #160407;
     color: #ffe8ae;
     font-family: Georgia, serif;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    position: relative;
 }
 
 .container {
@@ -92,13 +102,15 @@ h1 {
 }
 
 .lantern {
-    position: absolute;
-    top: -15px;
+    position: fixed;
+    top: 0;
     font-size: 55px;
     animation: swing 4s ease-in-out infinite;
     transform-origin: top center;
     opacity: 0.8;
     will-change: transform;
+    z-index: 3;
+    pointer-events: none;
 }
 
 .left { left: 8%; }
@@ -117,6 +129,7 @@ h1 {
     opacity: 0;
     pointer-events: none;
     will-change: transform, opacity;
+    z-index: 1;
 }
 
 @media(max-width: 450px) {
@@ -183,9 +196,7 @@ const timezone =
     Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 
 // Local midnight, January 1, 2027
-const target = new Date(
-    2027, 0, 1, 0, 0, 0
-).getTime();
+const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
 const footer = document.getElementById("footer");
 
